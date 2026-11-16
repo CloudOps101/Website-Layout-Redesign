@@ -5,6 +5,7 @@ import { Apple, Brain, CalendarDays, HeartPulse, MapPin, Mic, Sprout, Stethoscop
 import { ArrowLink, ButtonLink, CtaBand, Eyebrow, PageHero, SectionHeader } from "@/components/ui";
 
 import mensHealthEvent from "@/assets/img/mens-health-event.webp";
+import mensHealthFlyer from "@/assets/img/mens-health-flyer.webp";
 import fitnessClass from "@/assets/img/fitness-class.webp";
 import seniorsWalking from "@/assets/img/seniors-walking.webp";
 import doctorChild from "@/assets/img/doctor-child.webp";
@@ -77,8 +78,15 @@ export default function HealthPage() {
           </div>
         </div>
         <figure className="container-site mt-14 lg:mt-20" data-reveal>
-          <div className="overflow-hidden rounded-[var(--radius-xl)]">
-            <Image src={mensHealthEvent} alt="A speaker with a microphone addressing seated attendees at Men's Health Day" placeholder="blur" sizes="(min-width:1280px) 1200px, 100vw" className="w-full" />
+          {/* Column widths match the two images' proportions, so both end at the same height */}
+          <div className="grid items-start gap-5 lg:grid-cols-[2.76fr_1fr]">
+            <div className="overflow-hidden rounded-[var(--radius-xl)]">
+              <Image src={mensHealthEvent} alt="A speaker with a microphone addressing seated attendees at Men's Health Day" placeholder="blur" sizes="(min-width:1280px) 870px, 100vw" className="w-full" />
+            </div>
+            <a href={mensHealthFlyer.src} target="_blank" rel="noopener noreferrer" className="mx-auto block w-full max-w-sm overflow-hidden rounded-[var(--radius-xl)] border border-line transition hover:shadow-[var(--shadow-lift)] lg:max-w-none">
+              <Image src={mensHealthFlyer} alt="Men's Health Day flyer: Saturday, June 28, 8 a.m. to noon, at Brightpoint Wellness Center, 1802 Brightseat Rd., Landover. A 5K walk, line dancing, a DJ and confidential medical screenings for mental health, high blood pressure, diabetes and cholesterol." placeholder="blur" sizes="(min-width:1280px) 320px, (min-width:1024px) 26vw, 384px" className="w-full" />
+              <span className="sr-only">(opens the full-size flyer in a new tab)</span>
+            </a>
           </div>
           <figcaption className="mt-3 text-sm text-ink-soft">Men&apos;s Health Day, June 28, 2025, at Brightpoint Wellness Center in Landover. PGCCDC partnered with 100 Black Men, Hope House Treatment Centers, Bright Point Wellness and M-NCPPC Parks &amp; Recreation.</figcaption>
         </figure>
