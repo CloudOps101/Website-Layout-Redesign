@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop · A Alonso London</title>
+<meta name="claude:search" content="The shop page of a petite fashion label redesign preview. Shoppers filter the whole collection by category, size and sale, sort by price or newest, and add pieces to a bag. Luxury boutique catalogue grid in ivory, black and gold.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg">
+</head>
+<body data-page="shop">
+<main>
+  <section class="shophead"><div class="wrap">
+    <p class="kicker" id="crumb">Shop</p>
+    <h1 id="title">The collection</h1>
+    <p class="lead" id="intro">Every piece is pre-tailored for petite women, sizes XXS to L.</p>
+  </div></section>
+  <div class="tools"><div class="wrap">
+    <div class="chips" id="cats" role="group" aria-label="Category"></div>
+    <div class="sel">
+      <label for="size" class="small" style="min-height:0">Size</label>
+      <select id="size"><option value="">All sizes</option><option>XXS</option><option>XS</option><option>S</option><option>M</option><option>L</option></select>
+      <select id="sort" aria-label="Sort by"><option value="">Featured</option><option value="new">Newest</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select>
+      <label><input type="checkbox" id="sale"> On sale</label>
+      <div class="view" role="group" aria-label="Grid density"><button id="v3" aria-pressed="false" aria-label="Three per row" data-i="grid3"></button><button id="v4" aria-pressed="true" aria-label="Four per row" data-i="grid4"></button></div>
+    </div>
+  </div></div>
+  <section class="band" style="padding-top:28px"><div class="wrap">
+    <p class="found" id="found"></p>
+    <div class="grid" id="grid"></div>
+  </div></section>
+</main>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+const { C, card, esc, CATS, catOf } = window.AA;
+const qp = new URLSearchParams(location.search);
+const st = { c: qp.get("c") || "", size: qp.get("size") || "", sort: qp.get("sort") || "", sale: qp.get("sale") === "1", q: qp.get("q") || "" };
+const $ = id => document.getElementById(id);
+const order = ["dresses", "jackets", "tops", "bottoms", "sets", "bridal"];
+const rank = p => ({ "Just arrived": 0, "Best seller": 1, "Sale": 2, "Limited edition": 3 }[p.b] ?? 4);
+
+function draw() {
+  $("cats").innerHTML = [["", "All"]].concat(order.map(k => [k, CATS[k][0]])).map(([k, t]) => `<button class="chip" data-c="${k}" aria-pressed="${st.c === k}">${esc(t)}</button>`).join("");
+  $("size").value = st.size; $("sort").value = st.sort; $("sale").checked = st.sale;
+  let list = C.filter(p => !st.c || catOf(p) === st.c);
+  if (st.size) list = list.filter(p => p.z.some(([s, ok]) => ok && new RegExp("\\b" + st.size + "\\b").test(s) && !(st.size === "XS" && /XXS/.test(s))));
+  if (st.sale) list = list.filter(p => p.w);
+  if (st.q) { const w = st.q.toLowerCase().split(/\s+/); list = list.filter(p => { const h = (p.n + " " + p.sub + " " + p.col + " " + p.d).toLowerCase(); return w.every(x => h.includes(x)); }); }
+  list = list.slice();
+  if (st.sort === "low") list.sort((a, b) => a.p - b.p);
+  else if (st.sort === "high") list.sort((a, b) => b.p - a.p);
+  else list.sort((a, b) => rank(a) - rank(b));
+  const head = st.q ? `Results for “${st.q}”` : st.c ? CATS[st.c][0] : st.sale ? "Sale" : st.sort === "new" ? "New in" : "The collection";
+  $("title").textContent = head;
+  $("crumb").textContent = st.c ? "Shop / " + CATS[st.c][0] : "Shop";
+  $("intro").textContent = st.c ? CATS[st.c][1] : st.sale ? "Selected pieces at special prices, while sizes last." : "Every piece is pre-tailored for petite women, sizes XXS to L.";
+  document.title = head + " · A Alonso London";
+  $("found").textContent = list.length + (list.length === 1 ? " piece" : " pieces");
+  $("grid").innerHTML = list.length ? list.map(card).join("") : `<div class="empty" style="grid-column:1/-1"><h3>No pieces match</h3><p>Try another size or category.</p><p style="margin-top:20px"><button class="btn ghost" id="reset">Clear filters</button></p></div>`;
+  const r = $("reset"); if (r) r.onclick = () => { Object.assign(st, { c: "", size: "", sale: false, q: "" }); sync(); };
+}
+function sync() {
+  const u = new URLSearchParams();
+  for (const [k, v] of Object.entries(st)) if (v) u.set(k, v === true ? "1" : v);
+  history.replaceState(null, "", "shop.html" + (u.toString() ? "?" + u : ""));
+  draw();
+}
+$("cats").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) { st.c = b.dataset.c; st.q = ""; sync(); } });
+$("size").onchange = e => { st.size = e.target.value; sync(); };
+$("sort").onchange = e => { st.sort = e.target.value; sync(); };
+$("sale").onchange = e => { st.sale = e.target.checked; sync(); };
+draw();
+}
+
+{
+const g = document.getElementById("grid"), b3 = document.getElementById("v3"), b4 = document.getElementById("v4");
+const setV = n => { g.classList.toggle("g3", n === 3); b3.setAttribute("aria-pressed", n === 3); b4.setAttribute("aria-pressed", n === 4); localStorage.setItem("aa_view", n); };
+b3.onclick = () => setV(3); b4.onclick = () => setV(4); setV(+localStorage.getItem("aa_view") || 4);
+}
+</script>
+</body>
+</html>

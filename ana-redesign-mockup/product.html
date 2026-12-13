@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product · A Alonso London</title>
+<meta name="claude:search" content="A product page in a petite fashion label redesign preview. Shoppers view a photo gallery, choose a UK size with live stock, add the made-to-measure tailoring option, read details and add the piece to the bag. Luxury boutique style in ivory, black and gold.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg">
+</head>
+<body data-page="product">
+<main>
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="crumbs" id="crumbs"></div>
+    <div class="pdp">
+      <div><div class="gallery" id="gallery"></div><div class="gcount" id="gcount"></div></div>
+      <div class="buy">
+        <p class="kicker" id="badge"></p>
+        <h1 id="name"></h1>
+        <p class="sub" id="sub"></p>
+        <div class="price" id="price"></div>
+        <p class="small assure"><i class="ic" data-i="ruler"></i>Pre-tailored for petite women · Free returns within 5 days</p>
+
+        <div class="opt">
+          <div class="lab"><span>Size · <b id="sizeName"></b></span><button class="link" data-size-guide data-i="ruler">Size guide</button></div>
+          <div class="szs" id="sizes" role="group" aria-label="Size"></div>
+          <p class="small" id="stockNote" style="margin-top:8px"></p>
+        </div>
+        <div class="opt">
+          <div class="lab"><span>EIP customer package</span><a class="link no-arrow" href="made-to-measure.html">What’s included</a></div>
+          <div class="addon" id="addon">
+            <button aria-pressed="true" data-e="0"><b>Not this time</b><small>Standard petite fit</small></button>
+            <button aria-pressed="false" data-e="1"><b>Yes, tailor it to me</b><small>+ £185 · fitting &amp; tailoring</small></button>
+          </div>
+        </div>
+        <div class="fitnote"><i class="ic" data-i="scissors"></i><div>Between sizes? Choose EIP and we’ll hold a 30-minute virtual fitting, collect the piece from your door and tailor it to you in 7–10 working days.</div></div>
+        <div class="buyrow"><button class="btn addbtn" id="add">Add to bag</button><button class="favbig" id="favBtn" aria-label="Save for later" aria-pressed="false"><i class="ic" data-i="heart"></i></button></div>
+        <div class="perks">
+          <div><i class="ic" data-i="shield"></i>Secure checkout</div>
+          <div><i class="ic" data-i="truck"></i>Ships within 24 hours</div>
+          <div><i class="ic" data-i="returns"></i>5-day free returns</div>
+        </div>
+        <div class="acc">
+          <details open><summary>Description</summary><div class="in" id="desc"></div></details>
+          <details><summary>Size &amp; fit</summary><div class="in"><p>Designed for petite proportions: shorter lengths, narrower shoulders and a closer fit through the bust. Measure your bust, waist and hips and compare with our petite chart.</p><div class="chart" id="miniChart"></div></div></details>
+          <details><summary>EIP made to measure</summary><div class="in"><ul><li>30-minute virtual fitting appointment</li><li>At-home pickup, complimentary shipping</li><li>2 hours of seamstress time: bust, silhouette, hips, length</li><li>Back to you in 7–10 working days</li></ul></div></details>
+          <details><summary>Delivery &amp; returns</summary><div class="in"><p>Orders ship within 24 hours and arrive in 2–3 working days. Shipping is complimentary for first-time and EIP customers.</p><p>Changed your mind? Return unworn pieces within 5 days for an exchange or full refund. Return shipping is complimentary.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="head2"><div><p class="kicker">Complete the look</p><h2>You may also love</h2></div><a class="link" id="moreLink" href="shop.html">Shop the category</a></div>
+    <div class="grid" id="also"></div>
+  </div></section>
+
+  <div class="sticky" id="sticky"><div><b id="stPrice"></b><br><small id="stSize"></small></div><button class="btn" id="add2">Add to bag</button></div>
+</main>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+const AA = window.AA, { C, img, esc, gbp, card, add, defaultSize, CATS, catOf, EIP, sizeTable } = AA;
+const $ = id => document.getElementById(id);
+const slug = new URLSearchParams(location.search).get("p");
+const p = C.find(x => x.s === slug) || C.find(x => x.s === "jacket-dress-lily-a-alonso-new-collection") || C[0];
+const cat = catOf(p);
+document.title = p.n + " · A Alonso London";
+const ch = AA.I("chev");
+$("crumbs").innerHTML = `<a href="index.html">Home</a>${ch}<a href="${p.c === "bridal" ? "bridal.html" : "shop.html?c=" + cat}">${esc(CATS[cat][0])}</a>${ch}<span>${esc(p.n)}</span>`;
+$("badge").textContent = p.b || CATS[cat][0];
+$("name").textContent = p.n;
+$("sub").textContent = p.sub; if (!p.sub) $("sub").hidden = true;
+$("gallery").innerHTML = p.i.map((id, n) => `<figure><img ${n ? 'loading="lazy"' : 'fetchpriority="high"'} onload="this.classList.add('ld')" src="${img(id, n ? 700 : 1100, n ? 930 : 1375)}" data-full="${img(id, 1400, 1866)}" alt="${esc(p.n)}, photo ${n + 1}"></figure>`).join("");
+$("gcount").innerHTML = p.i.length > 1 ? p.i.map((_, n) => `<i class="${n ? "" : "on"}"></i>`).join("") : "";
+$("gallery").addEventListener("scroll", () => { const g = $("gallery"), w = g.firstElementChild.offsetWidth + 10, k = Math.round(g.scrollLeft / w); [...$("gcount").children].forEach((d, n) => d.classList.toggle("on", n === k)); }, { passive: true });
+const paras = p.d ? p.d.split(/(?<=[.!])\s+(?=[A-Z])/).reduce((a, s) => { const l = a[a.length - 1]; (l && l.length < 260) ? a[a.length - 1] = l + " " + s : a.push(s); return a; }, []) : ["Pre-tailored for petite proportions."];
+$("desc").innerHTML = paras.map(s => `<p>${esc(s)}</p>`).join("");
+$("miniChart").innerHTML = sizeTable();
+
+let size = defaultSize(p), eip = 0;
+const label = s => { const m = s.match(/^(\d+)\s*\|\s*(\w+)$/); return m ? `UK ${m[1]}<small>${m[2]}</small>` : esc(s); };
+$("sizes").innerHTML = p.z.map(([s, ok]) => `<button data-s="${esc(s)}" aria-pressed="${s === size}" ${ok ? "" : 'disabled aria-label="' + esc(s) + ' sold out"'}>${label(s)}</button>`).join("");
+const out = p.z.filter(x => !x[1]).length;
+$("stockNote").textContent = out ? "Crossed-out sizes are sold out. Choose EIP and we can tailor another size to you." : "";
+function sync() {
+  const total = p.p + (eip ? EIP : 0);
+  $("price").innerHTML = p.w && !eip ? `<span class="now">${gbp(p.p)}</span><s>${gbp(p.w)}</s>` : gbp(total);
+  $("price").animate?.([{ opacity: .3 }, { opacity: 1 }], { duration: 400 });
+  $("sizeName").textContent = size;
+  $("add").textContent = "Add to bag · " + gbp(total);
+  $("stPrice").textContent = gbp(total); $("stSize").textContent = "Size " + size + (eip ? " · EIP" : "");
+}
+$("sizes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; $("sizes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); size = b.dataset.s; sync(); });
+$("addon").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("addon").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); eip = Number(b.dataset.e); sync(); });
+$("add").onclick = $("add2").onclick = () => add(p.s, size, !!eip);
+const fb = $("favBtn"); fb.dataset.fav = p.s; fb.setAttribute("aria-pressed", AA.isFav(p.s));
+sync();
+
+// zoom
+$("gallery").addEventListener("click", e => { const i = e.target.closest("img"); if (!i) return; const z = $("zoom"); z.innerHTML = `<img src="${i.dataset.full}" alt="${esc(i.alt)}">`; z.classList.add("on"); });
+$("zoom").onclick = () => $("zoom").classList.remove("on");
+
+// sticky bar on mobile once the main button scrolls away
+const io = new IntersectionObserver(([en]) => $("sticky").classList.toggle("on", !en.isIntersecting && en.boundingClientRect.top < 0));
+io.observe($("add"));
+
+// related
+const same = C.filter(x => x.s !== p.s && catOf(x) === cat);
+const rel = same.concat(C.filter(x => x.s !== p.s && catOf(x) !== cat && x.b)).slice(0, 4);
+$("also").innerHTML = rel.map(card).join("");
+$("moreLink").href = p.c === "bridal" ? "bridal.html" : "shop.html?c=" + cat;
+}
+</script>
+</body>
+</html>

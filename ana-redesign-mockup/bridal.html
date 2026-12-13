@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridal · A Alonso London</title>
+<meta name="claude:search" content="The bridal page of a petite fashion label redesign preview, showing custom-made bridal and mother of the bride gowns with prices and a dream-gown consultation booking. Dark black and gold luxury style with full-width photography.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg">
+</head>
+<body data-page="bridal">
+<main>
+  <section class="hero rev dark">
+    <div class="pic"><img src="https://static.wixstatic.com/media/856bef_0e6920488c2c4647be9ae2cac7e545cf~mv2.jpg/v1/fill/w_1400,h_1300,al_t,q_85,enc_auto/a.jpg" alt="A woman in a gold satin gown on a staircase" fetchpriority="high"></div>
+    <div class="copy">
+      <p class="kicker">The bridal shop</p>
+      <h1 style="color:#fff">Custom-made bridal and <i>mother of the bride</i></h1>
+      <p class="lead" style="color:#cfc5b6">Gowns designed in London and made to your measurements, so you feel effortless on the day that matters most.</p>
+      <div class="ctas"><a class="btn gold" href="#consult" data-i="gem">Book a consultation</a><a class="link" href="#gowns" style="color:#fff">View the gowns</a></div>
+    </div>
+  </section>
+
+  <section class="band" id="gowns"><div class="wrap">
+    <div class="head2"><div><p class="kicker">Made to measure</p><h2>The gowns</h2></div><p class="small" id="gcount"></p></div>
+    <div class="grid" id="grid"></div>
+  </div></section>
+
+  <section class="band dark" id="consult"><div class="wrap two">
+    <div>
+      <p class="kicker">Your dream gown consultation</p>
+      <h2 style="color:#fff">From first sketch to final fitting</h2>
+      <p class="lead" style="color:#cfc5b6">Book a consultation to talk through your dream gown, see the showcase and plan your fittings. We design for petite proportions from the very first line.</p>
+      <div class="ctas"><button class="btn gold" data-preview="Book your dream gown consultation" data-i="calendar">Book a consultation · £4.99</button></div>
+    </div>
+    <div class="cols3" style="grid-template-columns:1fr">
+      <div class="val"><i class="ic" data-i="chat"></i><b>1. Consultation</b><p>Share your ideas, colours and the occasion. We suggest shapes that flatter your frame.</p></div>
+      <div class="val"><i class="ic" data-i="ruler"></i><b>2. Measure &amp; make</b><p>Your gown is cut to your measurements by our UK-based seamstresses.</p></div>
+      <div class="val"><i class="ic" data-i="scissors"></i><b>3. Fitting &amp; finish</b><p>Final adjustments to the bust, silhouette, hips and length until it is perfect.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap two">
+    <div><p class="kicker">Mother of the bride &amp; guests</p><h2>Occasion dresses, ready to wear</h2><p class="lead">Not looking for a gown? Our occasion dresses are pre-tailored for petite women and can be tailored further with EIP.</p><a class="btn" href="shop.html?c=dresses">Shop occasion dresses</a></div>
+    <div class="grid" id="occ" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+  </div></section>
+</main>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+const { C, card } = window.AA;
+const g = C.filter(p => p.c === "bridal").sort((a, b) => a.p - b.p);
+document.getElementById("grid").innerHTML = g.map(card).join("");
+document.getElementById("gcount").textContent = g.length + " designs";
+document.getElementById("occ").innerHTML = ["silk-green-dress-rochie-verde-cleopatra-ginette-collection", "dress-in-rose-alice-in-the-wonderland-limited-edition"].map(s => C.find(p => p.s === s)).filter(Boolean).map(card).join("");
+}
+</script>
+</body>
+</html>

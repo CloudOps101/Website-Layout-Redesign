@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made to measure · A Alonso London</title>
+<meta name="claude:search" content="The made-to-measure service page of a petite fashion label redesign preview, explaining a tailoring package in five steps, what is included, the price and common questions, with a booking button. Ivory and gold luxury style.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg">
+</head>
+<body data-page="eip">
+<main>
+  <section class="hero">
+    <div class="pic"><img src="https://static.wixstatic.com/media/856bef_af99b99ab52e469bbeef456816eaedcff003.jpg/v1/fill/w_1500,h_1300,al_t,q_85,enc_auto/a.jpg" alt="A woman in a black dress with lace sleeves" fetchpriority="high"></div>
+    <div class="copy">
+      <p class="kicker">The EIP customer package</p>
+      <h1>Custom tailoring <i>without the wait</i></h1>
+      <p class="lead">Found the design you love but the measurements aren’t quite you? Add EIP at checkout, or after your order arrives, and we tailor it to your exact proportions.</p>
+      <div class="ctas"><button class="btn" data-preview="Book your EIP virtual fitting" data-ie="calendar">Book your virtual fitting</button><a class="link" href="shop.html?sort=new">Shop the collection</a></div>
+    </div>
+  </section>
+
+  <section class="band"><div class="wrap">
+    <div class="head2"><div><p class="kicker">How it works</p><h2>Five simple steps</h2></div></div>
+    <div class="steps five">
+      <div class="step"><i>1</i><i class="ic" data-i="hanger"></i><div><b>Choose your design</b><span>Shop our collections and add the EIP package at checkout or after delivery.</span></div></div>
+      <div class="step"><i>2</i><i class="ic" data-i="video"></i><div><b>Virtual fitting</b><span>A 30-minute video appointment to note the fit and key areas to improve.</span></div></div>
+      <div class="step"><i>3</i><i class="ic" data-i="truck"></i><div><b>Doorstep pickup</b><span>Pack it in the shipping material provided. We collect it from your door.</span></div></div>
+      <div class="step"><i>4</i><i class="ic" data-i="scissors"></i><div><b>Expert tailoring</b><span>Our seamstresses adjust the bust, silhouette, hips and length.</span></div></div>
+      <div class="step"><i>5</i><i class="ic" data-i="sparkle"></i><div><b>Back in 7–10 days</b><span>Your custom-tailored piece returns 7–10 working days after it reaches us.</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="band eip"><div class="wrap two" style="align-items:start">
+    <div>
+      <p class="kicker">What’s included</p>
+      <h2>Everything for a perfect fit</h2>
+      <div class="incl" id="incl"></div>
+    </div>
+    <div class="pricebox">
+      <p class="kicker" style="color:var(--gold2);margin:0">One price, any piece</p>
+      <b>£185</b>
+      <p>Added to your garment at checkout, or after you receive your order.</p>
+      <button class="btn gold wide" data-preview="Book your EIP virtual fitting" data-i="calendar">Book your virtual fitting</button>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="narrow">
+    <p class="kicker">Questions</p>
+    <h2 class="h2" style="margin-bottom:28px">Good to know</h2>
+    <details><summary>Can I add EIP after my order arrives?</summary><div class="in"><p>Yes. Try your piece on at home first, then add the package if you’d like adjustments.</p></div></details>
+    <details><summary>How long does tailoring take?</summary><div class="in"><p>Just 7–10 working days from when your garment reaches us. Standard tailors can take weeks or months.</p></div></details>
+    <details><summary>What can be adjusted?</summary><div class="in"><p>The package includes 2 hours of seamstress time for key adjustments to the bust, silhouette, hips and length.</p></div></details>
+    <details><summary>Can I get something designed just for me?</summary><div class="in"><p>Yes. EIP includes the option of a customised design if you don’t see something you love on our site.</p></div></details>
+    <details><summary>Which languages do you support?</summary><div class="in"><p>English, Spanish, Lithuanian, French and Portuguese.</p></div></details>
+  </div></section>
+</main>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+{
+const tick = window.AA.I("check");
+const items = ["Complimentary shipping", "A 30-minute virtual fitting appointment", "At-home pickup, no trip to the Post Office", "Expedited tailoring in 7–10 days", "2 hours of seamstress time for key adjustments", "Support in five languages", "Option for a customised design"];
+document.getElementById("incl").innerHTML = items.map(t => `<div>${tick}<span>${t}</span></div>`).join("");
+}
+</script>
+</body>
+</html>

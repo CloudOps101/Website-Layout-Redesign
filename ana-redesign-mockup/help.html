@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help · A Alonso London</title>
+<meta name="claude:search" content="The customer care page of a petite fashion label redesign preview, with a size guide table in centimetres or inches, delivery and returns, frequently asked questions and contact options. Clean ivory and gold layout.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg">
+</head>
+<body data-page="help">
+<main>
+  <section class="shophead"><div class="wrap">
+    <p class="kicker">Customer care</p>
+    <h1>How can we help?</h1>
+    <p class="lead">A personal approach to every order, from choosing your size to the perfect fit.</p>
+  </div></section>
+  <div class="tools"><div class="wrap"><div class="chips">
+    <a class="chip" href="#size" data-i="ruler">Size guide</a><a class="chip" href="#delivery" data-i="truck">Delivery &amp; returns</a><a class="chip" href="#faq" data-i="chat">FAQs</a><a class="chip" href="#contact" data-i="mail">Contact</a>
+  </div></div></div>
+
+  <section class="band" id="size"><div class="wrap two" style="align-items:start">
+    <div><p class="kicker">Size guide</p><h2 class="h2">Petite sizes, real measurements</h2><p class="lead" style="margin-top:16px">Measure around the fullest part of your bust, your natural waist and the fullest part of your hips. If you are between sizes, choose the larger and add EIP for a tailored fit.</p></div>
+    <div><div class="unit" role="group" aria-label="Units"><button aria-pressed="true" data-unit="cm">cm</button><button aria-pressed="false" data-unit="in">inches</button></div><div class="chart" id="chart"></div></div>
+  </div></section>
+
+  <section class="band eip" id="delivery"><div class="wrap two" style="align-items:start">
+    <div><p class="kicker">Delivery &amp; returns</p><h2 class="h2">Fast to you, easy to return</h2></div>
+    <div class="cols3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="val"><i class="ic" data-i="clock"></i><b>Ships in 24 hours</b><p>Your order arrives at your door within 2–3 working days.</p></div>
+      <div class="val"><i class="ic" data-i="truck"></i><b>Complimentary shipping</b><p>For all first-time and EIP customers.</p></div>
+      <div class="val"><i class="ic" data-i="returns"></i><b>5-day returns</b><p>Return unworn, unwashed pieces within 5 days for an exchange or full refund.</p></div>
+      <div class="val"><i class="ic" data-i="tag"></i><b>Free return label</b><p>A prepaid DPD return label is in every parcel. EIP customers get a home pickup.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="faq"><div class="narrow">
+    <p class="kicker">FAQs</p>
+    <h2 class="h2" style="margin-bottom:28px">Frequently asked questions</h2>
+    <details><summary>What is the EIP Customer Package?</summary><div class="in"><p>Our signature service. Add it for £185 at checkout or once you receive your order, and we custom-tailor your piece: a 30-minute virtual fitting, at-home pickup, 2 hours of seamstress time and delivery back in 7–10 days.</p><p><a class="link" href="made-to-measure.html">See everything included</a></p></div></details>
+    <details><summary>Can I order a design in a different colour?</summary><div class="in"><p>Because we put so much care into fabric selection, we only offer the colourways shown. We release six new designs every month, so the perfect colour may arrive soon.</p></div></details>
+    <details><summary>How are your garments made?</summary><div class="in"><p>We select fabrics from Italy and Portugal. Ana designs each collection in London, and our UK-based seamstresses bring the sketches to life.</p></div></details>
+    <details><summary>How is A Alonso sustainable?</summary><div class="in"><p>Small batches to reduce waste, a localised European supply chain, personal relationships with our seamstresses and natural materials only. <a class="link no-arrow" href="about.html#values">Read more</a></p></div></details>
+    <details><summary>Can I return my garment?</summary><div class="in"><p>Absolutely. Return your unworn garment within 5 working days to exchange it or receive a full refund. Return shipping is complimentary.</p></div></details>
+  </div></section>
+
+  <section class="band dark" id="contact"><div class="wrap two">
+    <div><p class="kicker">Contact</p><h2 style="color:#fff">We reply within 24 hours</h2><p class="lead" style="color:#cfc5b6;margin-top:16px">Message us about sizing, an order or booking your EIP virtual fitting. Support in English, Spanish, Lithuanian, French and Portuguese.</p></div>
+    <div><div class="ctas"><button class="btn gold" data-preview="Chat with A Alonso" data-i="chat">Start a chat</button><button class="btn light" data-preview="Book your EIP virtual fitting" data-i="calendar">Book a virtual fitting</button></div>
+      <div class="contactrow"><div><i class="ic" data-i="clock"></i>Replies within 24 hours</div><div><i class="ic" data-i="globe"></i>5 languages</div><div><i class="ic" data-i="pin"></i>London, UK</div></div></div>
+  </div></section>
+</main>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>document.getElementById("chart").innerHTML = window.AA.sizeTable();</script>
+</body>
+</html>
